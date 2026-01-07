@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-business: #3b82f6;
+  --color-secondary-business: #1d4ed8;
+  --color-primary-daily: #10b981;
+  --color-secondary-daily: #047857;
+  --color-glass-bg: rgba(255, 255, 255, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
+}
+
+:root {
+  --font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  @apply bg-white text-slate-900 antialiased;
+  background-color: #ffffff !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+}
+
+/* Glassmorphism Utility */
+.glass {
+  @apply backdrop-blur-md bg-white/70 border border-white/30 shadow-sm;
+}
+
+.glass-dark {
+  @apply backdrop-blur-md bg-slate-900/80 border border-slate-700/50 shadow-xl;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Skeleton Loader */
+.skeleton {
+  @apply bg-slate-200 animate-pulse rounded;
+}
+
+/* Bubble entry */
+.bubble-in {
+  @apply transition-all duration-300 ease-out;
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+.bubble-in.visible {
+  transform: scale(1);
+  opacity: 1;
+}
